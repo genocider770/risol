@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risol Cashier App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Risol Cashier</h1>
+          <p>Manage fast orders for 10 risol variants</p>
+        </div>
+        <div class="role-box">
+          <label for="roleSelect">Role</label>
+          <select id="roleSelect">
+            <option value="cashier">Cashier</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <h2>Create Order</h2>
+          <form id="orderForm" class="grid-form">
+            <label>
+              Customer Name
+              <input id="customerName" type="text" placeholder="e.g. Dinda" required />
+            </label>
+            <label>
+              Variant
+              <select id="variantSelect"></select>
+            </label>
+            <label>
+              Qty
+              <input id="qtyInput" type="number" min="1" value="1" required />
+            </label>
+            <button type="button" id="addItemBtn">+ Add Item</button>
+          </form>
+
+          <div>
+            <h3>Cart</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Variant</th>
+                  <th>Price</th>
+                  <th>Qty</th>
+                  <th>Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cartBody"></tbody>
+            </table>
+          </div>
+
+          <div class="summary">
+            <label>
+              Discount (Rp)
+              <input id="discountInput" type="number" min="0" value="0" />
+            </label>
+            <label>
+              Tax %
+              <input id="taxInput" type="number" min="0" value="0" />
+            </label>
+            <label>
+              Amount Paid (Rp)
+              <input id="paidInput" type="number" min="0" value="0" />
+            </label>
+            <div class="totals">
+              <p>Subtotal: <strong id="subtotalText">Rp0</strong></p>
+              <p>Total: <strong id="totalText">Rp0</strong></p>
+              <p>Change: <strong id="changeText">Rp0</strong></p>
+            </div>
+            <div class="actions">
+              <button id="saveUnpaidBtn" type="button">Save as Unpaid</button>
+              <button id="payBtn" type="button">Pay & Save</button>
+              <button id="clearBtn" type="button" class="secondary">Clear</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="adminPanel">
+          <h2>Order Details / History</h2>
+          <div class="filters">
+            <input id="searchInput" type="text" placeholder="Search customer / order id" />
+            <select id="statusFilter">
+              <option value="all">All</option>
+              <option value="paid">Paid</option>
+              <option value="unpaid">Unpaid</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <template id="orderRowTemplate">
+      <tr>
+        <td class="order-id"></td>
+        <td class="customer"></td>
+        <td class="items"></td>
+        <td class="total"></td>
+        <td class="status"></td>
+        <td class="created"></td>
+        <td class="action"></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
